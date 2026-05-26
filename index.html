@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Retro TV Real</title>
+<title>Retro TV Universal</title>
 
 <link rel="stylesheet" href="style.css">
 
@@ -16,10 +16,8 @@
 
     <div class="tv">
 
-        <!-- PANTALLA -->
         <div class="pantalla">
 
-            <!-- 📺 IFRAME GOOGLE DRIVE -->
             <iframe
               src="https://drive.google.com/file/d/1ikD53hJsJH-l6knNXKSlvEUoKiHB47EM/preview"
               allow="autoplay; encrypted-media"
@@ -30,7 +28,6 @@
 
         </div>
 
-        <!-- PANEL -->
         <div class="panel">
 
             <div class="dial grande"></div>
@@ -50,7 +47,37 @@
 
 </div>
 
-<script src="script.js"></script>
+<!-- 📱 FULLSCREEN + AUTO ADAPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    setTimeout(() => {
+      const el = document.documentElement;
+
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(()=>{});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    }, 800);
+  }
+
+});
+
+/* activar fullscreen con primer toque */
+document.addEventListener("click", () => {
+  const el = document.documentElement;
+
+  if (el.requestFullscreen) {
+    el.requestFullscreen();
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen();
+  }
+}, { once: true });
+</script>
 
 </body>
 </html>
